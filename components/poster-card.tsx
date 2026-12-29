@@ -8,7 +8,7 @@ type posterCardProps = {
 
 export default function PosterCard({ work }: posterCardProps) {
   return (
-    <Link href={"/works/${work.slug}"} className="fgroup blbok">
+    <Link href={`/works/${work.slug}`} className="fgroup blbok">
       <div className="relative aspect-238/343 overflow-hidden rounded-sm bg-card">
         <Image
           src={work.poster.src}

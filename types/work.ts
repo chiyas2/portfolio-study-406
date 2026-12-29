@@ -15,7 +15,7 @@ export type WorkMedia =
       vertical?: boolean;
     }
   | {
-      type: "image";
+      type: "Image";
       src: string;
       alt: string;
       width: number;

@@ -17,7 +17,7 @@ export default async function WorkDetailPage({
 
   const category = categories.find((item) => item.id === work.category);
 
-  const video = work.media.find((item) => item.type !== "image");
+  const video = work.media.find((item) => item.type !== "Image");
   const chips = [
     category?.label,
     work.duration,
