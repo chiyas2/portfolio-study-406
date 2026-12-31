@@ -5,6 +5,7 @@
   --color-foreground: #ffffff; /* 글자 21:1 */
   --color-primary: #ffa31a; /* 브랜드 색 앰버 10.5:1 */
   --color-primary-foreground: #000000; /* primary 바탕 위 글자 10.5:1 */
+  --color-secondary: #27272e; /* 둥근 단추 바탕 */
   --color-accent: #2e2e2e; /*마우스를 올린 버튼 배경, 푸터 위에 선*/
   --color-card: #212121; /* 카드·창 바탕 */
   --color-muted-forground: #a3a3a3; /* 보조 글자*/
