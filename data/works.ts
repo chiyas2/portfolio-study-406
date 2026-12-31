@@ -60,7 +60,7 @@ export const works: Work[] = [
       },
     ],
     featured: true,
-    isNew: true,
+    isNew: false,
     published: true,
   },
   {

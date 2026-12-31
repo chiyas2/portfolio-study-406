@@ -15,14 +15,14 @@ export type WorkMedia =
       vertical?: boolean;
     }
   | {
-      type: "Image";
+      type: "image";
       src: string;
       alt: string;
       width: number;
       height: number;
     };
 
-//작업 하나의 모양
+// 작업 하나의 모양
 export type Work = {
   slug: string; // 주소에 쓰는 이름: /works/<slug>
   title: string;

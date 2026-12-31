@@ -4,6 +4,7 @@ import { getPublishedWorks } from "@/data/works";
 import { Mail, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 // 미리 만들어 둘 주소 목록: 공개한 작업마다 하나씩
 export function generateStaticParams() {
@@ -15,11 +16,13 @@ export default async function WorkDetailPage({
 }: PageProps<"/works/[slug]">) {
   const { slug } = await params;
   const work = getPublishedWorks().find((item) => item.slug === slug);
-  if (!work) return null;
+  if (!work) return notFound();
 
   const category = categories.find((item) => item.id === work.category);
 
-  const video = work.media.find((item) => item.type !== "Image");
+  const video = work.media.find((item) => item.type !== "image");
+  const images = work.media.filter((item) => item.type === "image");
+
   const chips = [
     category?.label,
     work.duration,
@@ -30,7 +33,7 @@ export default async function WorkDetailPage({
 
   // 미리보기 상자의 비율: 가로 영상이 기본, 세로 영상과 상세페이지는 좁고 길게
   const isDetailPage = work.category === "detail-page";
-  let previewSize = "aspect-video w-full lg:w-[48vw]";
+  let previewSize = "aspect-video w-full lg:w-[48npm run devvw]";
   if (video?.vertical) previewSize = "aspect-9/16 w-1/2 sm:w-2/5 lg:w-[20vw]";
   if (isDetailPage) previewSize = "aspect-2/3 w-1/2 sm:w-2/5 lg:w-[20vw]";
 
@@ -178,6 +181,28 @@ export default async function WorkDetailPage({
           })}
         </div>
       </section>
+      {/* 긴 상세 페이지 : 여려장 으로 나눈 그림을 틈 없이 붙임*/}
+      {isDetailPage && (
+        <section className="mt-17.5 px-4 lg:px-12 2xl:px-16 lg:mt-26">
+          <h2 className="text-center text-xl leading-normal font-bold lg:text-4xl">
+            상세페이지 전체{" "}
+            <span className="text-primary">{images.length}장</span>
+          </h2>
+          <div className="mt-4 mx-auto max-w-215 overflow-hidden">
+            {images.map((image) => (
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(width >= 900px) 860px, 100vw"
+                className="h-auto w-full"
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   );
 }
